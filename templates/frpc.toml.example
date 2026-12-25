@@ -1,0 +1,23 @@
+# 客户端 frpc.toml 参考模板（通常由 Web 授权管理器一次性脚本自动生成，无需手动编辑）
+
+serverAddr = "orca.example.com"
+serverPort = 443
+user = "owner"
+
+auth.method = "token"
+auth.token = "REPLACE_WITH_FRPS_GATEWAY_TOKEN"
+
+metadatas.orca_key = "REPLACE_WITH_USER_UNIQUE_KEY"
+
+transport.protocol = "wss"
+transport.tls.enable = false
+transport.heartbeatInterval = 20
+transport.heartbeatTimeout = 90
+loginFailExit = false
+
+[[proxies]]
+name = "orca-owner"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 6768
+remotePort = 16768

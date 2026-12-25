@@ -1,0 +1,20 @@
+# /etc/caddy/Caddyfile 示例
+# 将 orca.example.com 替换为你自己的已备案域名
+
+orca.example.com {
+    # frp v0.72.1 WebSocket 隧道入口（注意精确路径为 /~!frp）
+    handle /~!frp {
+        reverse_proxy 127.0.0.1:7000 {
+            flush_interval -1
+        }
+    }
+    # 主机（owner）的 Orca WSS 反代入口
+    handle {
+        reverse_proxy 127.0.0.1:16768 {
+            flush_interval -1
+        }
+    }
+}
+
+# 多用户与 Web 授权管理器自动管理目录（由 orca-relay 自动维护）
+import /etc/caddy/orca-users/*.caddy

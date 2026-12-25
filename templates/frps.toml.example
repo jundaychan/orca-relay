@@ -1,0 +1,24 @@
+# /etc/frp/frps.toml 示例
+# 仅监听回环地址 127.0.0.1，所有外部流量统一经由 Caddy 443 进入，免开额外安全组端口
+
+bindAddr = "127.0.0.1"
+bindPort = 7000
+proxyBindAddr = "127.0.0.1"
+
+auth.method = "token"
+auth.token = "REPLACE_WITH_64_CHAR_RANDOM_HEX_TOKEN"
+
+allowPorts = [
+  { single = 16768 },
+  { start = 16769, end = 16850 },
+]
+
+log.to = "console"
+log.level = "info"
+
+# 每用户独立密钥与端口防顶号校验插件
+[[httpPlugins]]
+name = "orca-user-isolation"
+addr = "127.0.0.1:7001"
+path = "/handler"
+ops = ["Login", "NewProxy"]

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*.log
+*.toml
+!templates/*.example
+users.json
+manager_auth.json
+config.json
+.env

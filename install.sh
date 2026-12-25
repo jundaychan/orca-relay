@@ -313,7 +313,7 @@ if ! grep -q "/etc/caddy/orca-users/\*.caddy" "$CADDYFILE"; then
 fi
 
 cat > /etc/caddy/orca-users/_manager.caddy <<EOF
-# Managed by orca-cn-relay
+# Managed by orca-relay
 ${MANAGER_DOMAIN} {
     reverse_proxy 127.0.0.1:7002
 }

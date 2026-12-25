@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for orca-cn-relay auth plugin, manager security, and setup script generation."""
+"""Unit tests for orca-relay auth plugin, manager security, and setup script generation."""
 
 import hashlib
 import json

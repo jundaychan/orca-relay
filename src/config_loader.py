@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared configuration loader for orca-cn-relay (zero hardcoded domains or paths)."""
+"""Shared configuration loader for orca-relay (zero hardcoded domains or paths)."""
 
 import json
 import os
